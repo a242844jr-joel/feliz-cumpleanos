@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Cumpleaños! 🌻</title>
+  <meta name="description" content="Una página especial de cumpleaños llena de flores, amor y momentos mágicos." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌻</text></svg>" />
+</head>
+
+<body>
+
+  <!-- ── BACKGROUND ── -->
+  <div class="bg-space"></div>
+  <div class="bg-overlay"></div>
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ── FLOATING FLOWERS LAYER ── -->
+  <div class="flowers-layer" id="flowersLayer"></div>
+
+  <!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+
+    <!-- Rotating petal ring -->
+    <div class="hero-heart-ring fade-in">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFE000" />
+            <stop offset="50%" stop-color="#FF87C3" />
+            <stop offset="100%" stop-color="#C77DFF" />
+          </linearGradient>
+        </defs>
+        <!-- Petal ring -->
+        <g fill="none" stroke="url(#ringGrad)" stroke-width="3" opacity="0.9">
+          <circle cx="100" cy="100" r="90" stroke-dasharray="12 8" />
+          <circle cx="100" cy="100" r="78" stroke-dasharray="5 14" stroke="rgba(255,224,0,0.5)" />
+        </g>
+        <!-- Small flowers on ring -->
+        <g fill="#FFE000" opacity="0.85">
+          <circle cx="100" cy="12" r="5" />
+          <circle cx="155" cy="33" r="4" />
+          <circle cx="187" cy="100" r="5" />
+          <circle cx="155" cy="167" r="4" />
+          <circle cx="100" cy="188" r="5" />
+          <circle cx="45" cy="167" r="4" />
+          <circle cx="13" cy="100" r="5" />
+          <circle cx="45" cy="33" r="4" />
+        </g>
+      </svg>
+      <div class="center-icon">💛</div>
+    </div>
+
+    <!-- Rainbow title -->
+    <h1 class="rainbow-title fade-in d1">Feliz Cumpleaños</h1>
+
+    <!-- Subtitle -->
+    <p class="hero-subtitle fade-in d2">✨ Hoy el universo brilla por ti ✨</p>
+
+    <!-- Emoji hearts -->
+    <div class="hearts-row fade-in d3">
+      <span class="heart-item">🌻</span>
+      <span class="heart-item">💛</span>
+      <span class="heart-item">🌼</span>
+      <span class="heart-item">💖</span>
+      <span class="heart-item">🌸</span>
+      <span class="heart-item">💜</span>
+      <span class="heart-item">🌺</span>
+    </div>
+
+    <!-- CTA button -->
+    <a href="mensaje.html" class="cta-btn fade-in d4" id="ctaBtn">
+      <span>💌</span> Ver mi mensaje especial <span>🌸</span>
+    </a>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator fade-in d5">
+      <span>Desplázate</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+     JARDÍN DE FLORES
+════════════════════════════════════════ -->
+  <section class="section" id="garden">
+    <div class="section-inner">
+      <h2 class="section-title reveal">🌻 Tu Jardín Personal 🌸</h2>
+
+      <div class="garden-grid">
+
+        <!-- Girasol -->
+        <div class="flower-card reveal delay-1">
+          <svg width="90" height="90" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <g>
+              <!-- petals -->
+              <ellipse cx="50" cy="22" rx="7" ry="18" fill="#FFE000" transform="rotate(0 50 50)" />
+              <ellipse cx="50" cy="22" rx="7" ry="18" fill="#FFD700" transform="rotate(45 50 50)" />
+              <ellipse cx="50" cy="22" rx="7" ry="18" fill="#FFE000" transform="rotate(90 50 50)" />
+              <ellipse cx="50" cy="22" rx="7" ry="18" fill="#FFD700" transform="rotate(135 50 50)" />
+              <ellipse cx="50" cy="22" rx="7" ry="18" fill="#FFE000" transform="rotate(180 50 50)" />
+              <ellipse cx="50" cy="22" rx="7" ry="18" fill="#FFD700" transform="rotate(225 50 50)" />
+              <ellipse cx="50" cy="22" rx="7" ry="18" fill="#FFE000" transform="rotate(270 50 50)" />
+              <ellipse cx="50" cy="22" rx="7" ry="18" fill="#FFD700" transform="rotate(315 50 50)" />
+              <!-- center -->
+              <circle cx="50" cy="50" r="18" fill="#5C3317" />
+              <circle cx="50" cy="50" r="13" fill="#7B4A1E" />
+              <!-- dots -->
+              <circle cx="45" cy="45" r="2" fill="#FFE000" opacity="0.6" />
+              <circle cx="53" cy="47" r="2" fill="#FFE000" opacity="0.6" />
+              <circle cx="48" cy="54" r="2" fill="#FFE000" opacity="0.6" />
+            </g>
+          </svg>
+          <div class="flower-name">Girasol 🌻</div>
+          <div class="flower-meaning">Símbolo de alegría,<br>fuerza y lealtad</div>
+        </div>
+
+        <!-- Rosa amarilla -->
+        <div class="flower-card reveal delay-2">
+          <svg width="90" height="90" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <g>
+              <ellipse cx="50" cy="28" rx="10" ry="22" fill="#FFB300" transform="rotate(0 50 50)" />
+              <ellipse cx="50" cy="28" rx="10" ry="22" fill="#FFC107" transform="rotate(60 50 50)" />
+              <ellipse cx="50" cy="28" rx="10" ry="22" fill="#FFB300" transform="rotate(120 50 50)" />
+              <ellipse cx="50" cy="28" rx="10" ry="22" fill="#FFC107" transform="rotate(180 50 50)" />
+              <ellipse cx="50" cy="28" rx="10" ry="22" fill="#FFB300" transform="rotate(240 50 50)" />
+              <ellipse cx="50" cy="28" rx="10" ry="22" fill="#FFC107" transform="rotate(300 50 50)" />
+              <circle cx="50" cy="50" r="14" fill="#FF8F00" />
+              <circle cx="50" cy="50" r="8" fill="#FFD54F" />
+            </g>
+          </svg>
+          <div class="flower-name">Rosa Dorada 🌹</div>
+          <div class="flower-meaning">Amistad profunda y<br>admiración sincera</div>
+        </div>
+
+        <!-- Margarita -->
+        <div class="flower-card reveal delay-3">
+          <svg width="90" height="90" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <g>
+              <ellipse cx="50" cy="24" rx="6" ry="20" fill="#FFFFFF" transform="rotate(0 50 50)" />
+              <ellipse cx="50" cy="24" rx="6" ry="20" fill="#F5F5F5" transform="rotate(36 50 50)" />
+              <ellipse cx="50" cy="24" rx="6" ry="20" fill="#FFFFFF" transform="rotate(72 50 50)" />
+              <ellipse cx="50" cy="24" rx="6" ry="20" fill="#F5F5F5" transform="rotate(108 50 50)" />
+              <ellipse cx="50" cy="24" rx="6" ry="20" fill="#FFFFFF" transform="rotate(144 50 50)" />
+              <ellipse cx="50" cy="24" rx="6" ry="20" fill="#F5F5F5" transform="rotate(180 50 50)" />
+              <ellipse cx="50" cy="24" rx="6" ry="20" fill="#FFFFFF" transform="rotate(216 50 50)" />
+              <ellipse cx="50" cy="24" rx="6" ry="20" fill="#F5F5F5" transform="rotate(252 50 50)" />
+              <ellipse cx="50" cy="24" rx="6" ry="20" fill="#FFFFFF" transform="rotate(288 50 50)" />
+              <ellipse cx="50" cy="24" rx="6" ry="20" fill="#F5F5F5" transform="rotate(324 50 50)" />
+              <circle cx="50" cy="50" r="14" fill="#FFD600" />
+              <circle cx="50" cy="50" r="9" fill="#FFB300" />
+            </g>
+          </svg>
+          <div class="flower-name">Margarita 🌼</div>
+          <div class="flower-meaning">Pureza, inocencia<br>y amor verdadero</div>
+        </div>
+
+        <!-- Tulipán rosa -->
+        <div class="flower-card reveal delay-1">
+          <svg width="90" height="90" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <g>
+              <!-- stem -->
+              <rect x="47" y="62" width="6" height="28" rx="3" fill="#4CAF50" />
+              <!-- leaves -->
+              <ellipse cx="38" cy="72" rx="14" ry="7" fill="#66BB6A" transform="rotate(-30 38 72)" />
+              <ellipse cx="62" cy="75" rx="14" ry="7" fill="#81C784" transform="rotate(30 62 75)" />
+              <!-- petals -->
+              <ellipse cx="50" cy="38" rx="10" ry="24" fill="#FF87C3" />
+              <ellipse cx="38" cy="44" rx="8" ry="22" fill="#FF69B4" transform="rotate(-18 38 44)" />
+              <ellipse cx="62" cy="44" rx="8" ry="22" fill="#FF4DBA" transform="rotate(18 62 44)" />
+            </g>
+          </svg>
+          <div class="flower-name">Tulipán Rosa 🌷</div>
+          <div class="flower-meaning">Amor perfecto y<br>ternura eterna</div>
+        </div>
+
+        <!-- Flor de cerezo -->
+        <div class="flower-card reveal delay-2">
+          <svg width="90" height="90" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <g>
+              <ellipse cx="50" cy="25" rx="12" ry="20" fill="#FFBDD8" transform="rotate(0 50 50)" />
+              <ellipse cx="50" cy="25" rx="12" ry="20" fill="#FFB3D0" transform="rotate(72 50 50)" />
+              <ellipse cx="50" cy="25" rx="12" ry="20" fill="#FFBDD8" transform="rotate(144 50 50)" />
+              <ellipse cx="50" cy="25" rx="12" ry="20" fill="#FFB3D0" transform="rotate(216 50 50)" />
+              <ellipse cx="50" cy="25" rx="12" ry="20" fill="#FFBDD8" transform="rotate(288 50 50)" />
+              <circle cx="50" cy="50" r="10" fill="#FFE4E1" />
+              <circle cx="48" cy="48" r="3" fill="#FF87C3" />
+              <circle cx="53" cy="52" r="2" fill="#FF69B4" />
+            </g>
+          </svg>
+          <div class="flower-name">Cerezo 🌸</div>
+          <div class="flower-meaning">Belleza efímera<br>y momentos únicos</div>
+        </div>
+
+        <!-- Hibiscus -->
+        <div class="flower-card reveal delay-3">
+          <svg width="90" height="90" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <g>
+              <ellipse cx="50" cy="22" rx="11" ry="26" fill="#FF6B35" transform="rotate(0 50 50)" opacity="0.9" />
+              <ellipse cx="50" cy="22" rx="11" ry="26" fill="#FF8C42" transform="rotate(72 50 50)" opacity="0.9" />
+              <ellipse cx="50" cy="22" rx="11" ry="26" fill="#FF6B35" transform="rotate(144 50 50)" opacity="0.9" />
+              <ellipse cx="50" cy="22" rx="11" ry="26" fill="#FF8C42" transform="rotate(216 50 50)" opacity="0.9" />
+              <ellipse cx="50" cy="22" rx="11" ry="26" fill="#FF6B35" transform="rotate(288 50 50)" opacity="0.9" />
+              <!-- stamen -->
+              <circle cx="50" cy="50" r="8" fill="#FFD700" />
+              <line x1="50" y1="42" x2="50" y2="34" stroke="#FFD700" stroke-width="2" />
+              <circle cx="50" cy="33" r="3" fill="#FF4500" />
+            </g>
+          </svg>
+          <div class="flower-name">Hibisco 🌺</div>
+          <div class="flower-meaning">Pasión, elegancia<br>y delicadeza tropical</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+     PÉTALO GALLERY
+════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-title reveal">🌈 Colores que te Describen</h2>
+      <div class="petal-gallery reveal delay-1">
+        <div class="petal-item" style="background:rgba(255,224,0,0.25)">🌻</div>
+        <div class="petal-item" style="background:rgba(255,135,195,0.25)">🌸</div>
+        <div class="petal-item" style="background:rgba(255,107,53,0.25)">🌺</div>
+        <div class="petal-item" style="background:rgba(199,125,255,0.25)">💜</div>
+        <div class="petal-item" style="background:rgba(255,215,0,0.25)">✨</div>
+        <div class="petal-item" style="background:rgba(0,229,204,0.25)">🦋</div>
+        <div class="petal-item" style="background:rgba(255,184,0,0.25)">🌼</div>
+        <div class="petal-item" style="background:rgba(255,77,141,0.25)">💖</div>
+        <div class="petal-item" style="background:rgba(255,245,118,0.25)">⭐</div>
+        <div class="petal-item" style="background:rgba(100,181,246,0.25)">🫧</div>
+        <div class="petal-item" style="background:rgba(255,224,0,0.25)">🌟</div>
+        <div class="petal-item" style="background:rgba(144,238,144,0.25)">🍀</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+     FRASE / QUOTE
+════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-title reveal">💫 Palabras del Corazón</h2>
+      <div class="quote-block reveal delay-1">
+        <p class="quote-text">
+          "Como el girasol que siempre busca la luz,<br>
+          yo siempre te busco a ti.<br>
+          Hoy el cielo celebra con sus estrellas<br>
+          porque tú naciste para iluminar mi mundo. 🌻✨"
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+     CELEBRATION BAR
+════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="celebration-bar reveal delay-1">
+        <h3>🎉 ¡Celebremos juntos! 🎉</h3>
+        <p style="color:rgba(255,255,255,0.75); margin-bottom:1.2rem; font-size:clamp(0.9rem,2.5vw,1.1rem)">
+          Haz click y llena de flores el universo
+        </p>
+        <button class="confetti-btn" id="confettiBtn" onclick="launchConfetti()">
+          🌸 ¡Lanzar Pétalo-Confeti! 🌸
+        </button>
+        <button class="confetti-btn" id="starsBtn" onclick="launchStars()">
+          ⭐ ¡Disparar Estrellas! ⭐
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+     FLOWERS SEPARATOR
+════════════════════════════════════════ -->
+  <div
+    style="text-align:center; padding: 1rem; font-size: clamp(1.5rem, 4vw, 2.2rem); letter-spacing:0.4rem; opacity:0.8; animation: footerSway 3s ease-in-out infinite;">
+    🌻🌸🌺🌼🌷🌻🌸🌺🌼🌷
+  </div>
+
+  <!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+  <footer>
+    <span class="footer-flowers">🌻 🌼 🌸 🌺 🌷</span>
+    Hecho con todo el amor del universo para ti 💛
+    <br><br>
+    <a href="mensaje.html" class="cta-btn" style="display:inline-flex; margin-top:1rem;">
+      💌 Leer mi mensaje secreto 💌
+    </a>
+  </footer>
+
+  <!-- ── JS ── -->
+  <script src="flores.js"></script>
+</body>
+
+</html>

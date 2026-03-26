@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💌 Mi Mensaje Para Ti</title>
+  <meta name="description" content="Un mensaje especial de cumpleaños lleno de cariño." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>" />
+</head>
+
+<body>
+
+  <!-- ── BACKGROUND ── -->
+  <div class="bg-space"></div>
+  <div class="bg-overlay"></div>
+  <canvas id="particleCanvas"></canvas>
+  <div class="flowers-layer" id="flowersLayer"></div>
+
+  <!-- ═══════════════════════════════════════
+     HERO HEADER
+════════════════════════════════════════ -->
+  <section class="msg-hero">
+    <div class="fade-in">
+      <h1 class="msg-title">💌 Mi Mensaje Para Ti 🌻</h1>
+    </div>
+
+    <div class="msg-divider fade-in d1">
+      <div class="msg-divider-line"></div>
+      <span>🌸</span>
+      <div class="msg-divider-line"></div>
+    </div>
+
+    <div class="hearts-row fade-in d2">
+      <span class="heart-item">🌻</span>
+      <span class="heart-item">💛</span>
+      <span class="heart-item">🌟</span>
+      <span class="heart-item">💖</span>
+      <span class="heart-item">✨</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+     MENSAJE PRINCIPAL
+     ✏️  EDITA ESTE BLOQUE CON TU MENSAJE
+════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-inner">
+
+      <!-- ✏️ TARJETA 1: Saludo -->
+      <div class="msg-card reveal">
+        <h2>🌻 Para ti...</h2>
+        <p>
+          Hoy es un día muy especial, porque el universo decidió
+          traerte a este mundo y llenarlo de luz, de alegría y de
+          toda la magia que tú representas para mí. 🌟
+          <br><br>
+          Desde el primer día que te conocí, supe que eras alguien
+          linda en todos los sentidos. Tienes esa forma tan especial de hacer
+          que todo brille más, de convertir los momentos simples
+          en recuerdos que guardo con todo mi corazón. 💛
+        </p>
+      </div>
+
+      <!-- ✏️ TARJETA 2: Lo que admiras de ella -->
+      <div class="msg-card reveal delay-1">
+        <h2>💖 Lo que más me gusta de ti...</h2>
+        <p>
+          <!--
+          ✏️  Escribe aquí las cosas que amas de tu novia
+        -->
+          Amo tu sonrisa, que ilumina cualquier cuarto en el que entras.<br>
+          Amo tu risa, que se me pega y no me puedo resistir.<br>
+          Amo tu corazón enorme, siempre listo para dar sin pedir nada a cambio. <br>
+          Amo cómo me haces sentir cuando estoy contigo. <br>
+          Amo cada pequeña cosa tuya que me enamora más cada día. 🌸
+        </p>
+      </div>
+
+      <!-- ✏️ TARJETA 3: Deseos de cumpleaños -->
+      <div class="msg-card reveal delay-2">
+        <h2>🎂 En tu cumpleaños deseo que...</h2>
+        <p>
+          <!--
+          ✏️  Escribe aquí tus deseos para ella en su cumpleaños
+        -->
+          🌻 Que cada pétalo de girasol te recuerde lo brillante que eres.<br>
+          ⭐ Que todas tus estrellas se alineen a tu favor este año.<br>
+          💛 Que el amor que das regrese a ti multiplicado por mil.<br>
+          🎉 Que este cumpleaños sea el inicio del año más hermoso de tu vida.
+        </p>
+      </div>
+
+      <!-- ✏️ TARJETA 4: Cierre y firma -->
+      <div class="msg-card reveal delay-3">
+        <h2>🌹 Con todo mi cariño...</h2>
+        <p>
+          No hay palabras suficientes para expresar el cariño que siento por ti,
+          pero espero que este detalle que hice lleno de flores y estrellas como tú lo mereces,
+          te diga aunque sea una pequeña parte de lo mucho que significas para mí.
+          <br><br>
+          ¡Feliz cumpleaños! 🎂🌻💛
+          <br><br>
+          <strong style="font-size:1.4rem; color: var(--yellow-bright);">
+            — Con todo mi cariño, Paolo. 💌
+          </strong>
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+     SEPARADOR FLORAL
+════════════════════════════════════════ -->
+  <div
+    style="text-align:center; padding:1rem; font-size:1.8rem; letter-spacing:0.4rem; animation: footerSway 3s ease-in-out infinite;">
+    🌻💛🌸💖🌼✨🌺💛🌻
+  </div>
+
+  <!-- ═══════════════════════════════════════
+     BOTÓN VOLVER
+════════════════════════════════════════ -->
+  <div style="text-align:center; padding: 2rem 1rem 4rem;">
+    <a href="index.html" class="back-btn reveal">
+      ← Volver a la página principal
+    </a>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <span class="footer-flowers">🌻 🌼 🌸 🌺 🌷</span>
+    Hecho con todo el amor del universo 💛
+  </footer>
+
+  <!-- ── JS ── -->
+  <script src="flores.js"></script>
+</body>
+
+</html>
